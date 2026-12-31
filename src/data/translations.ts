@@ -78,7 +78,7 @@ export const UI_TEXT = {
       total: "Toplam Tutar (Komisyonsuz)",
     },
     hero: {
-      badge: "Kırşehir Terme • 42.4°C Doğal Kaynak • %18 Komisyonsuz Resmi Site",
+      badge: "Kırşehir Terme • 42.4°C • %18 Komisyonsuz",
       titleStart: "42°C Şifalı Sular,",
       titleAccent: "Aracısız",
       titleEnd: "Lüks Konaklama.",
@@ -525,7 +525,7 @@ export const UI_TEXT = {
       total: "Total (Commission-Free)",
     },
     hero: {
-      badge: "Kırşehir Terme • 42.4°C Pure Spring • 18% Commission-Free Official Site",
+      badge: "Kırşehir Terme • 42.4°C • 18% Direct Savings",
       titleStart: "42°C Healing Waters,",
       titleAccent: "Direct",
       titleEnd: "Luxury Sanctuary.",
@@ -972,7 +972,7 @@ export const UI_TEXT = {
       total: "Gesamtbetrag (Provisionsfrei)",
     },
     hero: {
-      badge: "Kırşehir Terme • 42,4 °C Heilquelle • 18 % Provisionsfrei",
+      badge: "Kırşehir Terme • 42,4 °C • 18 % Direktvorteil",
       titleStart: "42 °C Heilwasser,",
       titleAccent: "Direkter",
       titleEnd: "Luxus ohne Provision.",

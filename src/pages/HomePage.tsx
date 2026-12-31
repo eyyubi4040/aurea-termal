@@ -58,10 +58,10 @@ export function HomePage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-[#F3D89F] mb-6"
+              className="inline-flex items-center gap-2 whitespace-nowrap max-w-full px-3 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-medium text-[#F3D89F] mb-6 overflow-hidden"
             >
-              <span className="w-2 h-2 rounded-full bg-[#6EE7B7]" />
-              {t.hero.badge}
+              <span className="w-2 h-2 rounded-full bg-[#6EE7B7] shrink-0" />
+              <span className="truncate">{t.hero.badge}</span>
             </motion.div>
 
             <motion.h1

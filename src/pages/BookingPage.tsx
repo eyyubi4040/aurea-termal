@@ -334,7 +334,7 @@ export function BookingPage() {
                       {t.booking.s1DatesTitle}
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      <div>
+                      <div className="min-w-0">
                         <label htmlFor="bk-checkin" className="block text-xs font-semibold text-[#57524A] mb-1.5">
                           {t.booking.checkIn}
                         </label>
@@ -344,10 +344,10 @@ export function BookingPage() {
                           min={today}
                           value={checkIn}
                           onChange={(e) => setCheckIn(e.target.value)}
-                          className="w-full h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
+                          className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
                         />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <label htmlFor="bk-checkout" className="block text-xs font-semibold text-[#57524A] mb-1.5">
                           {t.booking.checkOut} ({nights} {t.lookup.nights})
                         </label>
@@ -357,10 +357,10 @@ export function BookingPage() {
                           min={checkIn}
                           value={checkOut}
                           onChange={(e) => setCheckOut(e.target.value)}
-                          className="w-full h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
+                          className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
                         />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <label htmlFor="bk-adults" className="block text-xs font-semibold text-[#57524A] mb-1.5">
                           {t.booking.adults}
                         </label>
@@ -368,7 +368,7 @@ export function BookingPage() {
                           id="bk-adults"
                           value={adults}
                           onChange={(e) => setAdults(Number(e.target.value))}
-                          className="w-full h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
+                          className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
                         >
                           {[1, 2, 3, 4].map((n) => (
                             <option key={n} value={n}>
@@ -377,7 +377,7 @@ export function BookingPage() {
                           ))}
                         </select>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <label htmlFor="bk-children" className="block text-xs font-semibold text-[#57524A] mb-1.5">
                           {t.booking.children}
                         </label>
@@ -385,7 +385,7 @@ export function BookingPage() {
                           id="bk-children"
                           value={children}
                           onChange={(e) => setChildren(Number(e.target.value))}
-                          className="w-full h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
+                          className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl border border-[#171513]/15 bg-[#FAF8F4] text-sm font-medium"
                         >
                           {[0, 1, 2].map((n) => (
                             <option key={n} value={n}>

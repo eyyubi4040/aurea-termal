@@ -41,16 +41,16 @@ export function QuickBookingBar() {
       <form
         onSubmit={handleSubmit}
         aria-label={t.quickBar.ariaLabel}
-        className="glass-obsidian rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-black/40"
+        className="glass-obsidian rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl shadow-black/40 overflow-hidden"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           {/* Check-in */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <label
               htmlFor="hero-checkin"
               className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AE6A] mb-1.5 px-1"
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               {t.quickBar.checkIn}
             </label>
             <input
@@ -60,19 +60,19 @@ export function QuickBookingBar() {
               min={today}
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-white/15 transition-colors [color-scheme:dark]"
+              className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-white/15 transition-colors [color-scheme:dark]"
               required
             />
           </div>
 
           {/* Check-out */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <label
               htmlFor="hero-checkout"
               className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AE6A] mb-1.5 px-1"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" />
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 {t.quickBar.checkOut}
               </span>
               <span className="text-white/70 normal-case tracking-normal">
@@ -86,18 +86,18 @@ export function QuickBookingBar() {
               min={checkIn}
               value={checkOut}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-white/15 transition-colors [color-scheme:dark]"
+              className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-white/15 transition-colors [color-scheme:dark]"
               required
             />
           </div>
 
           {/* Guests */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             <label
               htmlFor="hero-guests"
               className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AE6A] mb-1.5 px-1"
             >
-              <Users className="w-3.5 h-3.5" />
+              <Users className="w-3.5 h-3.5 shrink-0" />
               {t.quickBar.guests}
             </label>
             <select
@@ -109,7 +109,7 @@ export function QuickBookingBar() {
                 setAdults(a);
                 setChildren(c);
               }}
-              className="w-full h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-[#1E1B18] transition-colors"
+              className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-medium focus:bg-[#1E1B18] transition-colors"
             >
               {(Object.entries(t.quickBar.guestOptions) as [string, string][]).map(([val, label]) => (
                 <option key={val} value={val} className="bg-[#141210] text-white">
@@ -120,12 +120,12 @@ export function QuickBookingBar() {
           </div>
 
           {/* Promo Code */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             <label
               htmlFor="hero-promo"
               className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4AE6A] mb-1.5 px-1"
             >
-              <Tag className="w-3.5 h-3.5" />
+              <Tag className="w-3.5 h-3.5 shrink-0" />
               {t.quickBar.promo}
             </label>
             <input
@@ -138,12 +138,12 @@ export function QuickBookingBar() {
               autoCorrect="off"
               autoCapitalize="characters"
               spellCheck={false}
-              className="w-full h-12 px-3.5 rounded-xl bg-white/10 border border-[#B88A44]/50 text-[#F4D9A0] text-sm font-semibold tracking-wider uppercase"
+              className="block w-full max-w-full min-w-0 box-border h-12 px-3.5 rounded-xl bg-white/10 border border-[#B88A44]/50 text-[#F4D9A0] text-sm font-semibold tracking-wider uppercase"
             />
           </div>
 
           {/* CTA */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             <motion.button
               type="submit"
               whileHover={{ y: -1 }}
