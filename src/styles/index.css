@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-obsidian: #141210;
+  --color-basalt: #1E1B18;
+  --color-travertine: #F6F3ED;
+  --color-sandstone: #EDE7DC;
+  --color-bronze: #B88A44;
+  --color-bronze-light: #D4AE6A;
+  --color-bronze-dark: #8F672B;
+  --color-pine: #1B4D3E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #171513;
+    background-color: #F6F3ED;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+  }
+
+  input, select, textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 2px solid #B88A44;
+    outline-offset: 2px;
+  }
+}
+
+/* Modern Web Guidance: Native Modal Dialog scroll containment & animations */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  max-width: calc(100vw - 32px);
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgba(14, 12, 10, 0.72);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: Native <details> Accordion with ::details-content intrinsic animation */
+details.aurea-accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.aurea-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.aurea-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.aurea-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.aurea-accordion::details-content {
+    transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Non-intrusive form validation styling (:user-invalid) */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #B91C1C;
+}
+
+/* Subtle luxury grain & scrollbars */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-obsidian {
+  background: rgba(20, 18, 16, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-travertine {
+  background: rgba(250, 248, 244, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(23, 21, 19, 0.08);
+}
